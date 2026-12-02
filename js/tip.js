@@ -18,7 +18,24 @@ function zeige(el) {
   x = Math.max(6, Math.min(x, innerWidth - b.width - 6));
   blase.style.left = `${x / z}px`; blase.style.top = `${Math.max(6, y) / z}px`;
 }
+// Gegen Flackern: Das Item-/Info-Fenster verschwindet erst kurz verzögert. Fährt die Maus in der Zeit auf das
+// nächste Element (Lücke zwischen Kacheln), wird es nur neu befüllt statt aus- und wieder eingeblendet.
+function sanftesAusblenden() {
+  const t = document.querySelector('#tipp'); if (!t || t._sanft) return; t._sanft = true;
+  const d = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'hidden');
+  Object.defineProperty(t, 'hidden', {
+    configurable: true,
+    get() { return t._hz ? true : d.get.call(t); },
+    set(v) {
+      clearTimeout(t._hz); t._hz = 0;
+      if (!v) return d.set.call(t, false);
+      if (d.get.call(t)) return;
+      t._hz = setTimeout(() => { t._hz = 0; d.set.call(t, true); }, 110);
+    },
+  });
+}
 export function starteTipps() {
+  sanftesAusblenden();
   document.addEventListener('pointerover', (e) => {
     if (e.pointerType !== 'mouse') return;
     const el = e.target.closest?.('[data-tip],[data-tipt],[title]');

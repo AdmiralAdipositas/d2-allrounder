@@ -1770,3 +1770,12 @@ button.lo-z{cursor:pointer}
 .lo-wn{left:48px;right:36px}.lo-wn b{font-size:.8rem}.lo-reihe.w .lo-z .am{left:28px;bottom:2px}.lo-reihe.w .lo-pow{right:6px;bottom:auto;top:50%;transform:translateY(-50%);font-size:.72rem}
 .lo-sc{width:70px}
 @media (max-width:520px){.lo-wn{left:46px}.lo-reihe.w .lo-z{height:38px;background-size:38px}}
+/* c) Hover einheitlich: alle Info-Fenster im selben Look (dunkles Glas, feiner Rand, Akzentkante in Shader-Farbe), sanftes Einblenden, nie abgeschnitten */
+#tipp,#minitip,.infokarte{background:#0c0d13f5;border:1px solid #ffffff2e;border-top:2px solid var(--gold);border-radius:10px;box-shadow:0 14px 36px #000c,0 0 0 1px #0006;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#tipp:has(.itwrap){background:#0c0d13f7;border-color:#ffffff2e;border-top-color:var(--gold)}
+#tipp{max-height:calc(100vh - 16px);overflow:hidden;animation:tpRein .14s ease-out}
+#tipp:has(.itwrap){overflow:auto}
+@keyframes tpRein{from{opacity:0;transform:translateY(4px) scale(.985)}}
+.infokarte{animation:tpRein .16s ease-out}
+#minitip{max-width:min(300px,calc(100vw - 12px))}
+@media (prefers-reduced-motion:reduce){#tipp,#minitip,.infokarte{animation:none}}
