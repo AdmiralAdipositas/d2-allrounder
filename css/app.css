@@ -1779,3 +1779,18 @@ button.lo-z{cursor:pointer}
 .infokarte{animation:tpRein .16s ease-out}
 #minitip{max-width:min(300px,calc(100vw - 12px))}
 @media (prefers-reduced-motion:reduce){#tipp,#minitip,.infokarte{animation:none}}
+/* d) Lebendige Seite – Farben immer aus dem aktiven Shader (--gold) */
+.leb-glanz{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--gold) 16%,transparent),transparent 65%)}
+.leb-an>.leb-glanz{opacity:1}
+.leb-an{border-color:color-mix(in srgb,var(--gold) 45%,var(--linie,#333))!important;transition:border-color .2s,box-shadow .2s,translate .2s}
+.lo.leb-an,.karte.leb-an,.tkarte.leb-an{translate:0 -2px;box-shadow:0 10px 26px #0007,0 0 0 1px color-mix(in srgb,var(--gold) 25%,transparent)}
+.ic,.ck,.lo-z{transition:translate .14s ease,filter .14s ease,box-shadow .14s ease}
+.ic:hover,.ck:hover,.lo-z:hover{translate:0 -2px;filter:brightness(1.12) saturate(1.08);box-shadow:0 6px 14px #0008,0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent)}
+.leb-welle{position:fixed;z-index:500;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:none;border:2px solid var(--gold);box-shadow:0 0 12px var(--gold);animation:lebWelle .6s ease-out forwards}
+@keyframes lebWelle{to{transform:scale(7);opacity:0;border-width:1px}}
+#leb-leiste{position:fixed;left:0;right:0;top:0;height:2px;z-index:300;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,transparent,var(--gold));box-shadow:0 0 8px var(--gold);opacity:0;transition:opacity .3s;pointer-events:none}
+#leb-leiste.an{opacity:.9}
+.leb-warte{opacity:0;translate:0 14px}
+.leb-auf{animation:lebAuf .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lebAuf{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.leb-glanz,.leb-welle,#leb-leiste{display:none}.leb-warte{opacity:1;translate:none}.leb-auf{animation:none}.ic:hover,.ck:hover,.lo-z:hover,.leb-an{translate:none}}

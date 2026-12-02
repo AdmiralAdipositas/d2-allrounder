@@ -2,6 +2,7 @@
 import { ikon, vorschauKarten, starteEmojiErsatz } from './ikonen.js';
 starteEmojiErsatz();
 import('./tip.js').then((m) => m.starteTipps());
+import('./leben.js').then((m) => m.starteLeben());
 import * as bungie from './bungie.js';
 import { ladeDefs } from './defs.js';
 import { ladeRolls } from './rolls.js';
