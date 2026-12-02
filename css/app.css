@@ -1764,3 +1764,9 @@ button.lo-z{cursor:pointer}
 .lo-reihe.w .lo-z .am{left:40px;bottom:3px}
 @media (max-width:520px){.lo-wn{left:48px}.lo-reihe.w .lo-z .am{left:32px}}
 .loraster{grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))}
+/* Waffen untereinander, damit der volle Name lesbar ist */
+.lo-reihe.w{grid-template-columns:1fr;gap:4px}.lo-reihe.w .lo-z{height:40px;background-size:40px}
+.lo-reihe.w .lo-z.leer{display:flex;align-items:center;padding-left:10px}
+.lo-wn{left:48px;right:36px}.lo-wn b{font-size:.8rem}.lo-reihe.w .lo-z .am{left:28px;bottom:2px}.lo-reihe.w .lo-pow{right:6px;bottom:auto;top:50%;transform:translateY(-50%);font-size:.72rem}
+.lo-sc{width:70px}
+@media (max-width:520px){.lo-wn{left:46px}.lo-reihe.w .lo-z{height:38px;background-size:38px}}
