@@ -1730,3 +1730,37 @@ button.zuwiki{all:unset;cursor:pointer;font:inherit;text-decoration:underline do
 #tipp:has(.itwrap){pointer-events:none!important;transition:box-shadow .15s,border-color .15s}
 #tipp.greif:has(.itwrap){pointer-events:auto!important;border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 45%,transparent),0 18px 40px #000c}
 #tipp .thint b{color:var(--gold)}
+/* Loadouts: aufgeräumtes Raster – Subklasse links, Waffen oben, Rüstung unten, Ort-Abzeichen, Bearbeiten-Modus */
+.lo-raster{display:flex;gap:10px;align-items:stretch}
+.lo-sc{flex:none;width:76px;border-radius:10px;background:var(--bg4) center/cover;border:1px solid var(--linie2);box-shadow:inset 0 0 0 1px #fff1}
+.lo-sc.leer{background:repeating-linear-gradient(135deg,var(--bg3) 0 6px,var(--bg4) 6px 12px)}
+.lo-reihen{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.lo-reihe{display:grid;gap:5px}.lo-reihe.w{grid-template-columns:repeat(3,1fr)}.lo-reihe.r{grid-template-columns:repeat(5,1fr)}
+.lo-z{position:relative;display:block;aspect-ratio:1;max-width:58px;width:100%;padding:0;border-radius:6px;background:var(--bg4) center/cover;border:1px solid var(--linie2);transition:transform .15s,box-shadow .15s,border-color .15s;font:inherit;color:inherit;cursor:default}
+.lo-reihe.w .lo-z{max-width:none;aspect-ratio:auto;height:52px;background-size:52px;background-position:left center;background-repeat:no-repeat}
+.lo-z.exo{border-color:var(--gold);box-shadow:0 0 0 1px #e8c35a44}
+.lo-z.fehlt{filter:grayscale(1) brightness(.6);border-style:dashed;border-color:var(--warn)}
+.lo-z.leer{display:grid;place-items:center;background:repeating-linear-gradient(135deg,var(--bg3) 0 6px,var(--bg4) 6px 12px);border-style:dashed}
+.lo-z.leer small{font-size:.6rem;color:var(--matt);text-transform:uppercase;letter-spacing:.04em}.lo-z.leer em{position:absolute;right:4px;top:0;font-style:normal;color:var(--gold);font-weight:800}
+.lo-z:hover{transform:translateY(-1px);border-color:var(--gold)}
+button.lo-z{cursor:pointer}
+.lo-pow{position:absolute;right:2px;bottom:1px;font:700 .62rem var(--fliess);font-style:normal;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000}
+.lo-ort{position:absolute;right:-4px;top:-4px;width:16px;height:16px;display:grid;place-items:center;border-radius:50%;background:var(--bg2);border:1px solid var(--linie2);font:800 .6rem var(--fliess);color:var(--gold)}
+.lo-ort .ikon-svg{width:11px;height:11px}.lo-ort.weg{background:var(--warn);color:#000;border-color:var(--warn)}
+.lo-x{position:absolute;left:-5px;top:-5px;width:16px;height:16px;display:none;place-items:center;border-radius:50%;background:#c0392b;color:#fff;font:700 .75rem/1 var(--fliess);font-style:normal;cursor:pointer}
+.lo-bearb .lo-z:hover .lo-x{display:grid}
+.lo-bearb{border-color:var(--gold);box-shadow:0 0 0 1px #e8c35a55,0 8px 24px #0006}
+.lo-bearb .lo-z:not(.leer){cursor:pointer}
+.lo-name{flex:1;min-width:0;font:600 1rem var(--kopf);text-transform:uppercase;letter-spacing:.03em;background:var(--bg3);border:1px solid var(--gold);border-radius:6px;color:inherit;padding:4px 8px}
+.lo-hilfe{margin:0;font-size:.75rem;color:var(--matt)}
+.lo-warn{margin:6px 0 0;font-size:.78rem;color:#ffb36b}
+.lo-edit.an{border-color:var(--gold);color:var(--gold)}
+.lo-pick{width:min(560px,92vw)}.lo-such{width:100%;margin:8px 0;padding:8px 10px;border-radius:8px;border:1px solid var(--linie2);background:var(--bg3);color:inherit}
+.lo-pickliste{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;max-height:55vh;overflow:auto;padding:4px}
+.lo-pickliste .lo-z{max-width:none}
+@media (max-width:520px){.lo-sc{width:52px}.lo-reihe.w .lo-z{height:44px;background-size:44px}}
+.lo-wn{position:absolute;left:58px;right:4px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;text-align:left;line-height:1.15;pointer-events:none;overflow:hidden}
+.lo-wn b{font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lo-wn small{font-size:.64rem;color:var(--matt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lo-reihe.w .lo-z .am{left:40px;bottom:3px}
+@media (max-width:520px){.lo-wn{left:48px}.lo-reihe.w .lo-z .am{left:32px}}
+.loraster{grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))}
