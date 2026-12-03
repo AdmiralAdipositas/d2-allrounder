@@ -186,7 +186,7 @@ async function baue(zustand) {
 
 // ---------- Bausteine ----------
 const ic = (h, d, gross = false) => `<i class="wic ${d.q === 6 ? 'exo' : ''} ${gross ? 'gross' : ''}" data-ih="${h}" style="background-image:url(${BILD}${d.i})"></i>`;
-const kachel = (x, besitz) => `<button class="wkachel" data-seite="item:${x.h}">${ic(x.h, x.d)}<span><b>${esc(x.d.n)}</b><small>${esc([x.d.k, x.d.c !== 3 && x.d.t === 2 ? KLASSE[x.d.c] : ''].filter(Boolean).join(' · '))}</small></span>${besitz.get(x.d.n) ? '<em class="hat" title="In your inventory">✓</em>' : ''}</button>`;
+const kachel = (x, besitz) => `<button class="wkachel" data-seite="item:${x.h}">${ic(x.h, x.d)}<span><b>${esc(x.d.n)}</b><small>${[x.d.k, x.d.c !== 3 && x.d.t === 2 ? KLASSE[x.d.c] : ''].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join(' · ')}</small></span>${besitz.get(x.d.n) ? '<em class="hat" title="In your inventory">✓</em>' : ''}</button>`;
 const gruppiert = (liste, key, reihe) => {
   const g = new Map();
   for (const x of liste) { const k = key(x); g.set(k, [...(g.get(k) || []), x]); }
