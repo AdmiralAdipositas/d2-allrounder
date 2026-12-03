@@ -1817,3 +1817,6 @@ html[data-pfturbo] .leb-an{box-shadow:0 0 0 2px hsl(calc(var(--pfh,0) * 1deg) 95
 .pf-geist svg{width:100%;height:100%}.pf-geist .g1{fill:#dfe6ee;stroke:#fff;stroke-width:1}.pf-geist .g2{fill:#9aa5b1}.pf-geist .g3{fill:hsl(calc(var(--pfh,0) * 1deg) 100% 70%)}
 html[data-pf] #logo.pf-lade{animation:pfLade 3s linear forwards}
 @keyframes pfLade{to{filter:drop-shadow(0 0 14px #fff) brightness(1.6) saturate(2)}}
+.abgelaufen{max-width:560px;margin:40px auto;padding:22px}.abgelaufen h2{margin:0 0 8px}.abgelaufen p{color:var(--text2);margin:0 0 14px}
+.konto-aus{margin:8px 0 14px}
+.wkachel.leb-an{translate:0 -2px}

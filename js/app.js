@@ -199,7 +199,7 @@ rail.addEventListener('click', (e) => {
   else if (b.dataset.panel) schaltePanel();
   else if ('refresh' in b.dataset) { if (!zustand.profil) return; b.classList.add('dreht'); Promise.resolve(zustand.neuLaden?.()).finally(() => b.classList.remove('dreht')); }
   else if ('zurueck' in b.dataset) { if (zurueck.length) zKnopf.click(); }
-  else if ('einst' in b.dataset) { if (zustand.profil) oeffnePanel('konto'); else bungie.anmelden(); }
+  else if ('einst' in b.dataset) oeffnePanel('konto'); // Einstellungen gehen auch ohne Anmeldung
   else if ('modusknopf' in b.dataset) import('./konto.js').then((m) => { const neu = m.modus() === 'einfach' ? 'voll' : 'einfach'; m.setzeModus(neu); modusText(); meldung(neu === 'einfach' ? 'Simple view: only the key cards, numbers and filters.' : 'Detailed view: all cards, numbers, filters and options.'); });
   else if ('zufall' in b.dataset) { if (!zustand.profil) meldung('Sign in first – the randomizer uses your own gear.', true); else import('./zufall.js').then((m) => m.oeffneZufall(zustand)).catch((err) => { console.error(err); meldung(`Randomizer: ${err.message}`, true); }); }
   else if (b.id === 'konto') kontoKlick();
@@ -242,7 +242,7 @@ function zeigePanel() {
     <button id="pZu" class="pknopf" title="Close">✕</button></div>
     <div id="pInhalt"></div>`;
   const inhalt = panel.querySelector('#pInhalt');
-  if (!zustand.profil) { inhalt.innerHTML = '<p class="leer">Sign in first.</p>'; return; }
+  if (!zustand.profil && pz.art !== 'konto') { inhalt.innerHTML = '<p class="leer">Sign in first.</p>'; return; }
   ANSICHTEN[pz.art][1](inhalt);
 }
 export function oeffnePanel(art) { pz.art = art; merkePanel(); zeigePanel(); }
@@ -312,7 +312,7 @@ function anmeldeSeite() {
   document.body.classList.add('abgemeldet');
   haupt.innerHTML = `<div class="landing"><section class="l-text">
     <small class="l-kicker">Destiny 2 companion · phone & PC</small>
-    <h1>Your whole Guardian.<br><span>One app.</span></h1>
+    <h1><span class="l-h1a">Your whole Guardian.</span><br><span>One app.</span></h1>
     <p>Vault & loadouts, armor optimizer, builds, raid guides, stats and a randomizer for when you can't decide.</p>
     ${bereit ? '<button class="haupt-knopf l-los" id="los">Sign in with Bungie</button>' : '<p>Setup is not finished yet: the Bungie app keys are missing.</p>'}
     <div class="gast-wahl"><small>or look around first – no account needed</small><div>${[['guide', 'stern', 'Raid Guide', 'Animated encounters'], ['wiki', 'buch', 'Wiki', 'Drops, perks, seals'], ['finder', 'lupe', 'Builds', 'Community builds']].map(([t, e, n, x]) => `<button data-gast="${t}"><b>${ikon(e)}</b><span>${n}</span><small>${x}</small></button>`).join('')}</div></div>
@@ -344,8 +344,14 @@ async function start() {
   // Start ist immer die Hüter-Übersicht (Startseite).
   void gespeichert;
   // Abgelaufene Anmeldung: Bungie kennt die Freigabe schon und leitet ohne Rückfrage zurück.
-  if (bungie.eingerichtet() && !bungie.angemeldet() && bungie.warAngemeldet() && !new URLSearchParams(location.search).has('error') && Date.now() - Number(sessionStorage.getItem('d2a.auto') || 0) > 120_000) {
-    sessionStorage.setItem('d2a.auto', String(Date.now())); haupt.innerHTML = '<p class="leer">Renewing your Bungie sign-in…</p>'; return bungie.anmelden(); }
+  // Abgelaufene Anmeldung (Bungie-Token gilt ca. 1 Stunde): klarer Hinweis mit Knopf statt stiller Umleitung.
+  if (bungie.eingerichtet() && !bungie.angemeldet() && bungie.warAngemeldet() && !new URLSearchParams(location.search).has('error') && !location.hash.slice(1)) {
+    wechsleNurLeiste(); starteSprache(null);
+    haupt.innerHTML = '<section class="karte abgelaufen"><h2>Sign-in expired</h2><p>Bungie keeps a sign-in for about an hour. One click and you are back – your settings, marks and loadouts stay on this device.</p><div class="lo-knoepfe"><button class="haupt-knopf" data-relogin>Sign in again</button><button data-gast="wiki">Look around without signing in</button></div></section>';
+    haupt.querySelector('[data-relogin]').onclick = () => bungie.anmelden();
+    haupt.querySelector('[data-gast]').onclick = () => wechsle('wiki');
+    return;
+  }
   // Teilen-Links: #guide, #wiki, #finder, #build/<id>
   const link = location.hash.slice(1); const [lTab, lArg] = link.split('/');
   if (lTab === 'build' && lArg) try { localStorage.setItem('d2a.finderFokus', decodeURIComponent(lArg)); } catch {}

@@ -1,6 +1,6 @@
 // d) Lebendige Seite: kleine Reaktionen auf Maus, Klick und Scrollen – in der Farbe des aktiven Shaders (var(--gold)).
 // Alles ohne Eingriff in bestehende Layouts: eigene, nicht klickbare Elemente obendrauf. Respektiert „Bewegung reduzieren“.
-const KARTEN = '.karte,.lo,.tkarte,.st-karte,.feed-karte,.farmkarte,.akt,.xk,.kombi,.sq,.okarten>*,.dx,.wbox,.kachel';
+const KARTEN = '.karte,.lo,.wkachel,.fliste>*,.gast-wahl button,.tkarte,.st-karte,.feed-karte,.farmkarte,.akt,.xk,.kombi,.sq,.okarten>*,.dx,.wbox,.kachel';
 const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.leben === 'aus';
 
 // Lichtschein, der der Maus über Karten folgt.

@@ -29,17 +29,18 @@ const einstTab = () => { try { return localStorage.getItem('d2a.einstTab') || 'l
 export const modus = () => { try { return localStorage.getItem('d2a.modus') || 'einfach'; } catch { return 'einfach'; } };
 export function setzeModus(m) { try { localStorage.setItem('d2a.modus', m); } catch {} document.documentElement.dataset.modus = m; window.dispatchEvent(new CustomEvent('d2a-modus')); }
 export function zeigeKonto(el, zustand, aktionen) {
-  const k = zustand.konto;
-  const p = zustand.profil;
+  const drin = !!zustand.konto; // ohne gültige Anmeldung: nur die Einstellungen zeigen
+  const k = zustand.konto || { name: '', membershipType: 0, membershipId: '' };
+  const p = zustand.profil || {};
   const prof = p.profile?.data || {};
   const chars = Object.values(p.characters?.data || {}).sort((a, b) => new Date(b.dateLastPlayed) - new Date(a.dateLastPlayed));
   const gesamt = chars.reduce((a, c) => a + Number(c.minutesPlayedTotal || 0), 0);
   const plattformen = (prof.userInfo?.applicableMembershipTypes || [k.membershipType]).map((t) => PLATTFORM[t]).filter(Boolean);
-  el.innerHTML = `<div class="konto-kopf" style="background-image:linear-gradient(90deg,color-mix(in srgb,var(--bg) 93%,transparent),color-mix(in srgb,var(--bg) 40%,transparent)),url(${BILD}${chars[0]?.emblemBackgroundPath || ''})">
+  el.innerHTML = `${drin ? `<div class="konto-kopf" style="background-image:linear-gradient(90deg,color-mix(in srgb,var(--bg) 93%,transparent),color-mix(in srgb,var(--bg) 40%,transparent)),url(${BILD}${chars[0]?.emblemBackgroundPath || ''})">
       <h1>${esc(k.name)}</h1><small>${esc(PLATTFORM[k.membershipType] || 'Bungie')}${plattformen.length > 1 ? ` · Cross Save: ${esc(plattformen.join(', '))}` : ''}</small>
       <div class="konto-zahlen"><span><b>${zeit(gesamt)}</b>played</span><span><b>${prof.currentGuardianRank || '–'}</b>Guardian Rank</span><span><b>${chars.length}</b>characters</span></div></div>
     ${chars.map((c) => `<div class="kchar" style="background-image:linear-gradient(90deg,color-mix(in srgb,var(--bg) 87%,transparent),color-mix(in srgb,var(--bg) 33%,transparent)),url(${BILD}${c.emblemBackgroundPath || ''})">
-      <i style="background-image:url(${BILD}${c.emblemPath || ''})"></i><div><b>${KLASSE[c.classType]}</b><small>${RASSE[c.raceType] || ''} · ${zeit(c.minutesPlayedTotal || 0)} · last played ${vor(c.dateLastPlayed)}</small></div><span class="klicht">${c.light}</span></div>`).join('')}
+      <i style="background-image:url(${BILD}${c.emblemPath || ''})"></i><div><b>${KLASSE[c.classType]}</b><small>${RASSE[c.raceType] || ''} · ${zeit(c.minutesPlayedTotal || 0)} · last played ${vor(c.dateLastPlayed)}</small></div><span class="klicht">${c.light}</span></div>`).join('')}` : '<p class="leer konto-aus">Not signed in – your settings still work here.</p>'}
     <h2 class="einst-titel">⚙ Settings</h2>
     <div class="einst-reiter" role="tablist">${EINST.map(([k, t]) => `<button data-einst="${k}" aria-selected="${k === einstTab()}">${t}</button>`).join('')}</div>
     <section class="karte konto-modus" data-teil="look"><h3>View</h3><div class="modus-wahl">${['einfach', 'voll'].map((m) => `<button data-modus="${m}" class="${modus() === m ? 'an' : ''}"><b>${modus() === m ? '✓' : ''}</b>${m === 'einfach' ? 'Simple' : 'Detailed'}<small>${m === 'einfach' ? 'Calm pages, the key numbers first' : 'Everything open, all filters'}</small></button>`).join('')}</div></section>
@@ -49,9 +50,9 @@ export function zeigeKonto(el, zustand, aktionen) {
       <p class="leer klein">Item names, perks and descriptions use Bungie's own translations. App texts are available in English and German. Saved for this Bungie account.</p></section>
     <section class="karte konto-neu" data-teil="neu"><h3>What’s new</h3><div class="neu-liste"><p class="leer">Loading…</p></div></section>
     <section class="karte konto-app" data-teil="daten"><h3>Data & app</h3>
-      <p>Game data: ${esc(String(defs.version || '').slice(0, 24))}<br>God rolls: ${Object.keys(rolls.items || {}).length.toLocaleString()} weapons, updated ${esc((rolls.erstellt || '').slice(0, 10) || '–')}</p>
-      <div class="konto-knoepfe"><button data-k="neu">↻ Reload data from Bungie</button><a class="knopf-link" href="https://www.bungie.net/7/en/User/Profile/${k.membershipType}/${k.membershipId}" target="_blank" rel="noopener">Bungie profile ↗</a>
-      <button data-k="willkommen">Show welcome screen</button><button data-k="backup">⬇ Backup settings & marks</button><label class="knopf-link datei-knopf">⬆ Restore backup<input type="file" accept="application/json" data-k-import hidden></label><button data-k="reset">Reset app settings</button><button data-k="ab" class="rot-knopf">Sign out</button></div>
+      <p>Game data: ${esc(String(defs?.version || '').slice(0, 24))}<br>God rolls: ${Object.keys(rolls?.items || {}).length.toLocaleString()} weapons, updated ${esc((rolls?.erstellt || '').slice(0, 10) || '–')}</p>
+      <div class="konto-knoepfe"><button data-k="neu">↻ Reload data from Bungie</button>${drin ? `<a class="knopf-link" href="https://www.bungie.net/7/en/User/Profile/${k.membershipType}/${k.membershipId}" target="_blank" rel="noopener">Bungie profile ↗</a>` : ''}
+      <button data-k="willkommen">Show welcome screen</button><button data-k="backup">⬇ Backup settings & marks</button><label class="knopf-link datei-knopf">⬆ Restore backup<input type="file" accept="application/json" data-k-import hidden></label><button data-k="reset">Reset app settings</button>${drin ? '<button data-k="ab" class="rot-knopf">Sign out</button>' : ''}</div>
       <p class="leer klein">Install on your phone: open this page in Safari or Chrome → Share → “Add to Home Screen”.</p>
       <p class="leer klein"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · Unofficial fan app, not affiliated with Bungie. Destiny content © Bungie, Inc. · Mostly built by Claude (Anthropic).</p></section>`;
   const zeigeTeil = (t) => { el.querySelectorAll('[data-teil]').forEach((x) => { x.hidden = x.dataset.teil !== t; }); el.querySelectorAll('[data-einst]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.einst === t))); try { localStorage.setItem('d2a.einstTab', t); } catch {} };
