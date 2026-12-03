@@ -58,4 +58,5 @@ function scrollen() {
 export function starteLeben() {
   if (window.__leben) return; window.__leben = true;
   glanz(); welle(); scrollen();
+  import('./photofinish.js').then((m) => m.startePhotoFinish());
 }
